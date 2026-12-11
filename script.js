@@ -85,7 +85,7 @@ function displayAnimals(animalArray) {
 	 * 1. Create an element for the card and add the "animal-card" class.
 	 * 2. If the animal is adopted, also add the "adopted" class.
 	 * 3. Create elements showing its name, species, age, and status
-	 *    ("Available" or "Adopted").
+	 *    ("Available" or "Adopted"). X
 	 * 4. Create a button labeled "Adopt" or "Return".
 	 * 5. Add a click listener to the button. Its callback should call
 	 *    toggleAdoption() and pass the animal's id. X
