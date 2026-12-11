@@ -104,6 +104,13 @@ function displayAnimals(animalArray) {
 // ------------------------------------
 
 function toggleAdoption(animalId) {
+	const animal = animals.find(function(testAnimal){
+		return testAnimal.id === animalId; // testing if the ids match
+	});
+	animal.adopted = !animal.adopted;
+	updateDisplay();
+}
+
 	/*
 	 * TODO #2: Toggle the animal's adoption status.
 	 *
@@ -116,7 +123,6 @@ function toggleAdoption(animalId) {
 	 * clicking a button changes the animal's adopted value, but the page
 	 * won't redraw, so it will look like nothing happened.
 	 */
-}
 
 // ------------------------------------
 // Filter, Sort, and Update
