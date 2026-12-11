@@ -1,4 +1,4 @@
-"use strict";
+"use strict"; //what is this
 
 /*
  * Animal Adoption Board
@@ -42,7 +42,6 @@ let activeSort = "default";
 function displayAnimals(animalArray) {
 	const animalList = document.querySelector("#animal-list");
 	animalList.innerHTML = "";
-
 	if (animalArray.length === 0) {
 		const emptyMessage = document.createElement("p");
 		emptyMessage.textContent = "There are no animals to show.";
@@ -50,11 +49,38 @@ function displayAnimals(animalArray) {
 		animalList.appendChild(emptyMessage);
 		return;
 	}
-
+	animalArray.forEach(function(animal){
+		const card = document.createElement("div");
+		card.classList.add("animal-card");
+		if (animal.adopted){
+			card.classList.add("adopted");
+		};
+		const nameElement = document.createElement("div");
+		nameElement.textContent = animal.name;
+		const speciesElement = document.createElement("div");
+		speciesElement.textContent = `Species: ${animal.species}`; // $ escapes the string so we can use a variable
+		const ageElement = document.createElement("div");
+		ageElement.textContent = `Age: ${animal.age}`;
+		// The ? statements are if statements that are done inline to based on the bool value of animal.adopted.
+		// It decides which status to display.
+		const statusElement = document.createElement("div");
+		statusElement.textContent = animal.adopted ? "Adopted" : "Available";
+		const actionButton = document.createElement("button");
+		actionButton.textContent = animal.adopted ? "Return" : "Adopt";
+		// when the click listener callback runs it knows which
+		// animal to change because we are looped through the animalarray
+		// and so toggleadoption takes in the animal were in the loop of
+		// thats how it knows which animal to change
+		actionButton.addEventListener("click", function(){
+			toggleAdoption(animal.id);
+		});
+		card.append(nameElement, speciesElement, ageElement, statusElement, actionButton);
+		animalList.appendChild(card); // card added to list
+	});
+}
 	/*
 	 * TODO #1: Display the animal cards.
 	 *
-	 * Use forEach() to loop through animalArray. For each animal:
 	 *
 	 * 1. Create an element for the card and add the "animal-card" class.
 	 * 2. If the animal is adopted, also add the "adopted" class.
@@ -62,17 +88,16 @@ function displayAnimals(animalArray) {
 	 *    ("Available" or "Adopted").
 	 * 4. Create a button labeled "Adopt" or "Return".
 	 * 5. Add a click listener to the button. Its callback should call
-	 *    toggleAdoption() and pass the animal's id.
-	 * 6. Append the completed card to animalList.
+	 *    toggleAdoption() and pass the animal's id. X
+	 * 6. Append the completed card to animalList. X
 	 *
 	 * Required comment: above your click listener, explain in your own words
-	 * WHEN its callback runs, and HOW it knows which animal to change.
+	 * WHEN its callback runs, and HOW it knows which animal to change. X
 	 *
 	 * Note: When this TODO is complete, the eight cards will appear when you
 	 * refresh the page. Clicking the buttons won't do anything yet. They
 	 * start working after TODOs #2 and #3 are complete.
 	 */
-}
 
 // ------------------------------------
 // Adopt or Return an Animal
