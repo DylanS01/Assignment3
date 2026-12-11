@@ -182,22 +182,29 @@ function updateDisplay() {
 // ------------------------------------
 
 function updateCount() {
+	const animalCountPara = document.querySelector("#animal-count");
+	const availableAnimals = animals.filter(function(animal){
+		return !animal.adopted; // get available animals who are not adopted
+	});
+	animalCountPara.textContent = `${availableAnimals.length} out of ${animals.length} animals are available for adoption`;
+	// using $ to insert variables into string, compare to total length of animals array
+}
+
 	/*
 	 * TODO #4: Show how many animals are still available.
 	 *
-	 * 1. Select the #animal-count paragraph.
+	 * 1. Select the #animal-count paragraph. X
 	 * 2. Use filter() on the full animals array (not just the visible
-	 *    cards) to find the animals that are not adopted.
+	 *    cards) to find the animals that are not adopted. X
 	 * 3. Set the paragraph's textContent to a message like:
 	 *
-	 *      4 of 8 animals are available for adoption.
+	 *      4 of 8 animals are available for adoption. X
 	 *
-	 *    Calculate both numbers. Do not type 4 or 8 directly.
+	 *    Calculate both numbers. Do not type 4 or 8 directly. X
 	 *
 	 * Note: When this TODO is complete, the message appears when the page
-	 * opens and changes every time an animal is adopted or returned.
+	 * opens and changes every time an animal is adopted or returned. X
 	 */
-}
 
 // ------------------------------------
 // Page Controls
