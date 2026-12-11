@@ -129,27 +129,53 @@ function toggleAdoption(animalId) {
 // ------------------------------------
 
 function updateDisplay() {
+	let animalsCopy = animals.slice();
+	if (activeFilter === "available") {
+		animalsCopy = animalsCopy.filter(function (animal) {
+			return animal.adopted === false;
+		});
+	};
+	if (activeFilter === "adopted") {
+		animalsCopy = animalsCopy.filter(function (animal) {
+			return animal.adopted === true;
+		});
+	};
+	if (activeSort === "name") {
+		animalsCopy.sort(function (a, b) {
+			return a.name.localeCompare(b.name);
+		});
+	};
+	if (activeSort === "age") {
+		animalsCopy.sort(function (a, b) {
+			return a.age - b.age;
+			// we are sorting the copy instead of the original because
+			// we do not want to modify our original data nad change it
+		});
+	};
+	displayAnimals(animalsCopy);
+	updateCount();
+}
+
 	/*
 	 * TODO #3: Prepare the animals the user wants to see.
 	 *
-	 * 1. Begin with a copy of the animals array (use slice()).
+	 * 1. Begin with a copy of the animals array (use slice()). X
 	 * 2. If activeFilter is "available", use filter() to keep animals
-	 *    whose adopted value is false.
+	 *    whose adopted value is false. X
 	 * 3. If activeFilter is "adopted", use filter() to keep animals
-	 *    whose adopted value is true.
+	 *    whose adopted value is true. X
 	 * 4. If activeSort is "name", sort the result alphabetically by name.
 	 * 5. If activeSort is "age", sort the result from youngest to oldest.
-	 * 6. Pass the finished array to displayAnimals().
-	 * 7. Call updateCount().
+	 * 6. Pass the finished array to displayAnimals(). X
+	 * 7. Call updateCount(). X
 	 *
 	 * Required comment: explain in your own words why you sort a copy
-	 * instead of sorting the animals array itself.
+	 * instead of sorting the animals array itself. X
 	 *
 	 * Note: When this TODO is complete, the Adopt and Return buttons will
 	 * work. The filter buttons and sort menu won't do anything until TODO #5
-	 * is complete, because nothing changes activeFilter or activeSort yet.
+	 * is complete, because nothing changes activeFilter or activeSort yet. X
 	 */
-}
 
 // ------------------------------------
 // Available Count
