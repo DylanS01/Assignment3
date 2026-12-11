@@ -215,15 +215,32 @@ const availableButton = document.querySelector("#show-available");
 const adoptedButton = document.querySelector("#show-adopted");
 const sortSelect = document.querySelector("#sort-animals");
 
+allButton.addEventListener("click", function(){
+	activeFilter = "all";
+	updateDisplay();
+});
+availableButton.addEventListener("click", function(){
+	activeFilter = "available";
+	updateDisplay();
+});
+adoptedButton.addEventListener("click", function(){
+	activeFilter = "adopted";
+	updateDisplay();
+});
+sortSelect.addEventListener("change", function(){
+	activeSort = sortSelect.value; //sortselect value copied into active sort
+	updateDisplay();
+});
+
 /*
  * TODO #5: Connect the controls to updateDisplay().
  *
  * Add click listeners to the three filter buttons. Each callback should set
  * activeFilter to "all", "available", or "adopted", then call
- * updateDisplay().
+ * updateDisplay(). X
  *
  * Add a change listener to sortSelect. Its callback should copy
- * sortSelect.value into activeSort, then call updateDisplay().
+ * sortSelect.value into activeSort, then call updateDisplay(). X
  *
  * Note: When this TODO is complete, every part of the app should work.
  * Go back and test the filter and sort code you wrote in TODO #3.

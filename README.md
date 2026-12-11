@@ -277,7 +277,7 @@ git push
 - All five TODOs are complete and match the expected results.
 - The console shows **no JavaScript errors**. (Errors like
   `GET http://127.0.0.1:5500/favicon.ico` are not a problem.)
-- You did not change the starting `animals` array.
+- You did not change the starting `animals` array. X
 - `script.js` is commented in your own words, including the two required
   comments.
 - Any extra credit features are listed at the top of `script.js`.
